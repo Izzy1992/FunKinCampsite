@@ -50,52 +50,173 @@
 </script>
 
 <style>
-:root{--ocean:#0b4f6c;--ocean2:#14748b;--seafoam:#eaf6f8;--cream:#f7fbfc;--gold:#e9b94e;--ink:#16323e;--muted:#58727d;--whatsapp:#25D366;--whatsapp-dark:#1EBE5D}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}a{color:inherit}.wrap{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:#f7fbfcee;backdrop-filter:blur(12px);border-bottom:1px solid #d5e8ed}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:900;color:var(--ocean);font-size:1.15rem;text-decoration:none;letter-spacing:.02em}.brand span{display:block;font-size:.68rem;letter-spacing:.16em;color:#14748b}.links{display:flex;gap:18px;align-items:center}.links a{text-decoration:none;font-weight:700;font-size:.9rem}.links a:hover{color:#14748b}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;background:#0e6b82;color:white;text-decoration:none;font-weight:800;border:0;cursor:pointer;transition:background .2s}.btn:hover{background:#0b4f6c}.btn.gold{background:var(--gold);color:#16323e}.menu{display:none;background:none;border:0;font-size:1.7rem;color:var(--ocean);cursor:pointer}
-.lang-toggle{display:flex;background:#eaf6f8;border:1px solid #cde4ea;border-radius:999px;padding:2px;gap:2px}.lang-btn{background:transparent;border:0;padding:5px 10px;font-size:0.75rem;font-weight:800;color:var(--ocean);border-radius:999px;cursor:pointer}.lang-btn.active{background:var(--ocean);color:white}
-.hero{background:linear-gradient(100deg,#07374dee 0%,#0b4f6cc9 48%,#14748b60 100%),url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=2000&q=85') center/cover;color:white;padding:105px 0 100px}.hero-inner{max-width:690px}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-weight:800;color:#7ee0ec;font-size:.78rem}.hero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.02;margin:15px 0 20px}.hero p{font-size:1.15rem;max-width:590px;color:#eaf6f8}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.hero .outline{border:1px solid #ffffffa8;color:white;background:transparent}
-section{padding:76px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 38px}.section-head .eyebrow{color:#14748b}.section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;color:var(--ocean);margin:9px 0 12px}.section-head p{color:var(--muted);margin:0}.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
-.intro-photo{min-height:360px;border-radius:28px;background:url('Buai.jpeg') center/cover no-repeat;display:grid;place-items:center;text-align:center;padding:30px;box-shadow:0 12px 30px #0b4f6c1a}
-.intro-badge{background:rgba(247,251,252,0.28);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:20px 26px;border-radius:20px;color:#062c3d;border:1px solid rgba(255,255,255,0.45);box-shadow:0 8px 24px rgba(7,55,77,0.08);text-shadow:0 1px 8px rgba(255,255,255,0.85)}
-.intro-badge strong{font-size:1.4rem;display:block;margin-top:4px}.intro-badge p{margin:6px 0 0;font-weight:700;color:#062c3d}
-.intro-copy .eyebrow{color:#14748b}.intro-copy h2{font-size:2.3rem;color:var(--ocean);line-height:1.15}.intro-copy p{color:var(--muted)}
+:root{
+  --ocean:#0b4f6c;
+  --ocean2:#14748b;
+  --seafoam:#eaf6f8;
+  --cream:#f7fbfc;
+  --card-bg:#ffffff;
+  --card-border:#cde4ea;
+  --card-border-soft:#d5e8ed;
+  --header-bg:#f7fbfcee;
+  --gold:#e9b94e;
+  --ink:#16323e;
+  --muted:#58727d;
+  --whatsapp:#25D366;
+  --whatsapp-dark:#1EBE5D;
+}
+
+body.night-mode{
+  --ocean:#7ee0ec;
+  --ocean2:#e9b94e;
+  --seafoam:#091f2c;
+  --cream:#05131b;
+  --card-bg:#0d2838;
+  --card-border:#1d485e;
+  --card-border-soft:#183d52;
+  --header-bg:#05131bee;
+  --ink:#eaf6f8;
+  --muted:#9ec2d1;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;transition:background-color .4s ease,color .4s ease}
+a{color:inherit}
+.wrap{width:min(1120px,92%);margin:auto}
+
+header{position:sticky;top:0;z-index:10;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--card-border-soft);transition:background-color .4s ease,border-color .4s ease}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;color:var(--ocean);font-size:1.12rem;text-decoration:none;letter-spacing:.02em}
+.brand span{display:block;font-size:.66rem;letter-spacing:.16em;color:#14748b}
+body.night-mode .brand span{color:#e9b94e}
+.links{display:flex;gap:16px;align-items:center}
+.links a{text-decoration:none;font-weight:700;font-size:.88rem;transition:color .2s}
+.links a:hover{color:var(--ocean2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;background:#0e6b82;color:white;text-decoration:none;font-weight:800;border:0;cursor:pointer;transition:background .25s,box-shadow .25s,transform .2s}
+.btn:hover{background:#0b4f6c}
+body.night-mode .btn{background:#14748b;box-shadow:0 4px 16px rgba(233,185,78,0.18)}
+body.night-mode .btn:hover{background:#1b8da8}
+.btn.gold{background:var(--gold);color:#16323e}
+body.night-mode .btn.gold{background:var(--gold);color:#16323e;box-shadow:0 0 22px rgba(233,185,78,0.45)}
+.menu{display:none;background:none;border:0;font-size:1.65rem;color:var(--ocean);cursor:pointer;padding:2px 4px}
+
+/* Language & Day/Night Toggles */
+.header-controls{display:flex;align-items:center;gap:8px}
+.lang-toggle,.mood-toggle{display:flex;background:var(--seafoam);border:1px solid var(--card-border);border-radius:999px;padding:2px;gap:2px;transition:background-color .4s ease,border-color .4s ease}
+.lang-btn,.mood-btn{background:transparent;border:0;padding:5px 9px;font-size:0.74rem;font-weight:800;color:var(--ocean);border-radius:999px;cursor:pointer;line-height:1.1;transition:background-color .25s,color .25s}
+.lang-btn.active,.mood-btn.active{background:#0b4f6c;color:white}
+body.night-mode .lang-btn.active,body.night-mode .mood-btn.active{background:#e9b94e;color:#061a24}
+
+/* Hero Section with Day-to-Night Transition & Twinkling Stars */
+.hero{position:relative;overflow:hidden;background:linear-gradient(100deg,#07374dee 0%,#0b4f6cc9 48%,#14748b60 100%),url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=2000&q=85') center/cover;color:white;padding:105px 0 100px;transition:all .5s ease}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(4,14,24,0.93) 0%,rgba(8,27,44,0.84) 52%,rgba(28,22,12,0.68) 100%);opacity:0;transition:opacity .6s ease;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:
+  radial-gradient(1.5px 1.5px at 14% 22%, rgba(255,255,255,0.85) 50%, transparent 100%),
+  radial-gradient(2px 2px at 28% 14%, rgba(233,185,78,0.9) 50%, transparent 100%),
+  radial-gradient(1.5px 1.5px at 44% 28%, rgba(255,255,255,0.75) 50%, transparent 100%),
+  radial-gradient(2px 2px at 63% 16%, rgba(255,255,255,0.9) 50%, transparent 100%),
+  radial-gradient(1.5px 1.5px at 78% 26%, rgba(233,185,78,0.85) 50%, transparent 100%),
+  radial-gradient(2px 2px at 88% 12%, rgba(255,255,255,0.85) 50%, transparent 100%),
+  radial-gradient(1.5px 1.5px at 72% 38%, rgba(255,255,255,0.65) 50%, transparent 100%),
+  radial-gradient(1.5px 1.5px at 54% 10%, rgba(255,255,255,0.8) 50%, transparent 100%);
+  opacity:0;transition:opacity .7s ease;pointer-events:none;animation:twinkle 4s infinite alternate}
+@keyframes twinkle{0%{opacity:0.45}100%{opacity:0.95}}
+body.night-mode .hero::before{opacity:1}
+body.night-mode .hero::after{opacity:0.85}
+.hero-inner{position:relative;z-index:1;max-width:690px}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-weight:800;color:#7ee0ec;font-size:.78rem}
+body.night-mode .hero .eyebrow{color:#e9b94e}
+.hero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.02;margin:15px 0 20px}
+.hero p{font-size:1.15rem;max-width:590px;color:#eaf6f8}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .outline{border:1px solid #ffffffa8;color:white;background:transparent}
+.hero .outline:hover{background:rgba(255,255,255,0.12)}
+
+section{padding:76px 0;transition:background-color .4s ease}
+.section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+.section-head .eyebrow{color:var(--ocean2)}
+.section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;color:var(--ocean);margin:9px 0 12px}
+.section-head p{color:var(--muted);margin:0}
+.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
+.intro-photo{min-height:360px;border-radius:28px;background:url('Buai.jpeg') center/cover no-repeat;display:grid;place-items:center;text-align:center;padding:30px;box-shadow:0 12px 30px #0b4f6c1a;position:relative;overflow:hidden}
+body.night-mode .intro-photo::after{content:"";position:absolute;inset:0;background:rgba(5,19,27,0.32);pointer-events:none}
+.intro-badge{position:relative;z-index:1;background:rgba(247,251,252,0.28);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:20px 26px;border-radius:20px;color:#062c3d;border:1px solid rgba(255,255,255,0.45);box-shadow:0 8px 24px rgba(7,55,77,0.08);text-shadow:0 1px 8px rgba(255,255,255,0.85)}
+body.night-mode .intro-badge{background:rgba(9,31,44,0.72);color:#eaf6f8;border-color:rgba(233,185,78,0.45);text-shadow:none}
+.intro-badge strong{font-size:1.4rem;display:block;margin-top:4px}
+.intro-badge p{margin:6px 0 0;font-weight:700;color:inherit}
+.intro-copy .eyebrow{color:var(--ocean2)}
+.intro-copy h2{font-size:2.3rem;color:var(--ocean);line-height:1.15}
+.intro-copy p{color:var(--muted)}
 
 /* Interactive Facilities Section */
-.facilities{background:var(--seafoam)}.facility-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.facility{background:#ffffff;border:1px solid #cde4ea;border-radius:18px;padding:20px 12px;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative}
+.facilities{background:var(--seafoam)}
+.facility-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.facility{background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;padding:20px 12px;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s,background-color .4s ease;position:relative}
 .facility:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(11,79,108,0.12);border-color:var(--ocean)}
+body.night-mode .facility:hover{box-shadow:0 8px 26px rgba(233,185,78,0.16);border-color:#e9b94e}
 .facility .ico{font-size:2rem}
 .facility h3{font-size:0.95rem;color:var(--ocean);margin:8px 0 0}
-.facility-hint{font-size:0.7rem;color:#14748b;margin-top:4px;font-weight:700;opacity:0.8}
+.facility-hint{font-size:0.7rem;color:var(--ocean2);margin-top:4px;font-weight:700;opacity:0.85}
 
 /* Pop-up Modal for Facility Info */
-.facility-modal{position:fixed;inset:0;z-index:100;background:rgba(6,28,39,0.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;cursor:pointer}
+.facility-modal{position:fixed;inset:0;z-index:100;background:rgba(6,28,39,0.68);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;cursor:pointer}
 .facility-modal.open{display:flex}
-.modal-content{background:white;padding:30px;border-radius:20px;max-width:380px;width:100%;box-shadow:0 16px 40px rgba(0,0,0,0.2);text-align:center;position:relative;animation:modalPop .25s ease;cursor:default}
+.modal-content{background:var(--card-bg);color:var(--ink);border:1px solid var(--card-border);padding:30px;border-radius:20px;max-width:380px;width:100%;box-shadow:0 16px 40px rgba(0,0,0,0.3);text-align:center;position:relative;animation:modalPop .25s ease;cursor:default}
 @keyframes modalPop{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
 .modal-close{position:absolute;top:12px;right:16px;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--muted)}
 .modal-icon{font-size:2.8rem;margin-bottom:10px}
 .modal-title{font-size:1.3rem;color:var(--ocean);font-weight:900;margin:0 0 8px}
-.modal-desc{color:var(--muted);font-size:0.95rem;margin:0 0 20px;line-height:1.5;background:var(--seafoam);padding:14px;border-radius:12px;border:1px solid #cde4ea}
+.modal-desc{color:var(--muted);font-size:0.95rem;margin:0 0 20px;line-height:1.5;background:var(--seafoam);padding:14px;border-radius:12px;border:1px solid var(--card-border)}
 
-.rentals-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}.rental{background:white;border:1px solid #d5e8ed;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px #0b4f6c12}.poster{width:100%;aspect-ratio:16/10;background:var(--seafoam);overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;cursor:zoom-in;transition:transform .25s ease}.poster img:hover{transform:scale(1.03)}.rental-body{padding:22px 24px}.rental-body h3{margin:0;color:var(--ocean);font-size:1.35rem}.price{font-size:1.8rem;font-weight:900;color:#0e6b82;margin:5px 0}.rental-body p{color:var(--muted);margin:0}
-.promotions{background:#fff}.promo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}.promo-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:20px;box-shadow:0 10px 26px #0b4f6c14;display:block;cursor:zoom-in;transition:transform .25s ease}.promo-grid img:hover{transform:scale(1.02)}
-.gallery{background:var(--seafoam)}.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.gallery-item{aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#dff0f4;border:1px solid #cde4ea;display:grid;place-items:center;text-align:center;color:var(--ocean);padding:16px;position:relative}.gallery-item img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;cursor:zoom-in;transition:transform .25s ease}.gallery-item img:hover{transform:scale(1.03)}
+.rentals-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.rental{background:var(--card-bg);border:1px solid var(--card-border-soft);border-radius:22px;overflow:hidden;box-shadow:0 12px 30px #0b4f6c12;transition:background-color .4s ease,border-color .4s ease}
+body.night-mode .rental{box-shadow:0 12px 32px rgba(0,0,0,0.35)}
+.poster{width:100%;aspect-ratio:16/10;background:var(--seafoam);overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;cursor:zoom-in;transition:transform .25s ease}
+.poster img:hover{transform:scale(1.03)}
+.rental-body{padding:22px 24px}
+.rental-body h3{margin:0;color:var(--ocean);font-size:1.35rem}
+.price{font-size:1.8rem;font-weight:900;color:var(--ocean2);margin:5px 0}
+.rental-body p{color:var(--muted);margin:0}
+
+.promotions{background:var(--card-bg)}
+.promo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.promo-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:20px;box-shadow:0 10px 26px #0b4f6c14;display:block;cursor:zoom-in;transition:transform .25s ease}
+.promo-grid img:hover{transform:scale(1.02)}
+
+.gallery{background:var(--seafoam)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery-item{aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#dff0f4;border:1px solid var(--card-border);display:grid;place-items:center;text-align:center;color:var(--ocean);padding:16px;position:relative}
+.gallery-item img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;cursor:zoom-in;transition:transform .25s ease}
+.gallery-item img:hover{transform:scale(1.03)}
 
 /* Simplified Navigation / GPS Section */
-.location{background:var(--ocean);color:white;text-align:center}.location .section-head .eyebrow{color:#7ee0ec}.location .section-head h2{color:white}.location .section-head p{color:#d3ebf0}
+.location{background:#0b4f6c;color:white;text-align:center}
+body.night-mode .location{background:#040f16;border-top:1px solid var(--card-border-soft);border-bottom:1px solid var(--card-border-soft)}
+.location .section-head .eyebrow{color:#7ee0ec}
+body.night-mode .location .section-head .eyebrow{color:#e9b94e}
+.location .section-head h2{color:white}
+.location .section-head p{color:#d3ebf0}
 .gps-buttons-group{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.gps-btn{background:white;color:var(--ocean);border-radius:18px;padding:18px 32px;text-decoration:none;display:flex;align-items:center;gap:14px;font-weight:800;font-size:1.1rem;box-shadow:0 8px 24px rgba(0,0,0,0.15);transition:transform .2s,box-shadow .2s}
+.gps-btn{background:white;color:#0b4f6c;border-radius:18px;padding:18px 32px;text-decoration:none;display:flex;align-items:center;gap:14px;font-weight:800;font-size:1.1rem;box-shadow:0 8px 24px rgba(0,0,0,0.15);transition:transform .2s,box-shadow .2s,background-color .3s}
 .gps-btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.25);background:#f7fbfc}
+body.night-mode .gps-btn{background:#0d2838;color:#eaf6f8;border:1px solid rgba(233,185,78,0.45)}
+body.night-mode .gps-btn:hover{background:#13364b;box-shadow:0 12px 32px rgba(233,185,78,0.18)}
 .gps-icon{font-size:2rem;line-height:1}
 
 /* WhatsApp Theme Contact Section Styling */
-.contact{text-align:center;background:var(--cream)}.contact .eyebrow{color:var(--whatsapp-dark)}.contact h2{font-size:clamp(2rem,4vw,3rem);color:var(--ocean);margin:0 0 10px}.contact p{color:var(--muted)}
+.contact{text-align:center;background:var(--cream)}
+.contact .eyebrow{color:var(--whatsapp-dark)}
+body.night-mode .contact .eyebrow{color:#4ee685}
+.contact h2{font-size:clamp(2rem,4vw,3rem);color:var(--ocean);margin:0 0 10px}
+.contact p{color:var(--muted)}
 .hours-note{display:inline-block;background:#e1f5ed;border:1px solid #a3d9bc;padding:10px 20px;border-radius:999px;color:#0a5c2e;font-weight:700;font-size:.9rem;margin-top:16px}
+body.night-mode .hours-note{background:#0d2f25;border-color:#236e4a;color:#8ef0b4}
 .contact-cards-group{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.wa-modern-card{background:white;border:2px solid var(--whatsapp);border-radius:20px;padding:20px 28px;text-decoration:none;display:flex;align-items:center;gap:16px;box-shadow:0 8px 24px rgba(37,211,102,0.12);transition:transform .2s,box-shadow .2s;min-width:260px}
+.wa-modern-card{background:var(--card-bg);border:2px solid var(--whatsapp);border-radius:20px;padding:20px 28px;text-decoration:none;display:flex;align-items:center;gap:16px;box-shadow:0 8px 24px rgba(37,211,102,0.12);transition:transform .2s,box-shadow .2s,background-color .3s;min-width:260px}
 .wa-modern-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(37,211,102,0.25);background:#f4fbf7}
+body.night-mode .wa-modern-card:hover{background:#113347;box-shadow:0 12px 32px rgba(37,211,102,0.22)}
 .wa-icon-box{width:46px;height:46px;background:var(--whatsapp);border-radius:50%;display:grid;place-items:center;flex-shrink:0;box-shadow:0 4px 12px rgba(37,211,102,0.4)}
 .wa-icon-box svg{width:26px;height:26px;fill:white}
 .wa-info{text-align:left}
@@ -103,6 +224,7 @@ section{padding:76px 0}.section-head{text-align:center;max-width:700px;margin:0 
 .wa-info .wa-desc{display:block;font-size:0.8rem;color:var(--muted);font-weight:600}
 
 footer{background:#062c3d;color:#cde4ea;padding:36px 0;text-align:center;font-size:.9rem}
+body.night-mode footer{background:#030b10;border-top:1px solid var(--card-border-soft)}
 .social-links{display:flex;justify-content:center;gap:16px;margin-bottom:16px}
 .social-btn{background:rgba(255,255,255,0.08);color:#cde4ea;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;text-decoration:none;border:1px solid rgba(255,255,255,0.15);font-size:.9rem;cursor:not-allowed;opacity:0.7}
 .social-btn:hover{background:rgba(255,255,255,0.18);color:white}
@@ -114,9 +236,9 @@ footer{background:#062c3d;color:#cde4ea;padding:36px 0;text-align:center;font-si
 .float-wa svg{width:28px;height:28px;fill:white}
 
 /* Scroll-to-Top Button Style */
-.float-top{background:#eaf6f8;color:var(--ocean);border:1px solid #cde4ea;box-shadow:0 6px 20px rgba(11,79,108,0.15);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s;opacity:0;visibility:hidden;transform:translateY(10px)}
+.float-top{background:var(--seafoam);color:var(--ocean);border:1px solid var(--card-border);box-shadow:0 6px 20px rgba(11,79,108,0.15);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s;opacity:0;visibility:hidden;transform:translateY(10px)}
 .float-top.show{opacity:1;visibility:visible;transform:translateY(0)}
-.float-top:hover{background:#d5e8ed;transform:translateY(-2px)}
+.float-top:hover{transform:translateY(-2px)}
 .float-top svg{width:22px;height:22px;fill:var(--ocean)}
 
 /* Full-screen Image Lightbox with Easy Navigation */
@@ -135,10 +257,12 @@ footer{background:#062c3d;color:#cde4ea;padding:36px 0;text-align:center;font-si
 
 /* Responsive Fixes for Mobile View */
 @media(max-width:760px){
-  .links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--cream);padding:18px 5%;flex-direction:column;align-items:stretch;border-bottom:1px solid #d5e8ed}
+  .links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--cream);padding:18px 5%;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--card-border-soft)}
   .links.open{display:flex}
   .menu{display:block}
   .nav>.btn{display:none}
+  .brand{font-size:1rem}
+  .brand span{font-size:.6rem;letter-spacing:.12em}
   .hero{padding:78px 0;text-align:center}
   .hero-inner{margin:0 auto}
   .hero-actions{justify-content:center}
@@ -162,7 +286,11 @@ footer{background:#062c3d;color:#cde4ea;padding:36px 0;text-align:center;font-si
 <header id="siteHeader">
   <div class="wrap nav">
     <a class="brand" href="#home">FUN KIN CAMPSITE<span>PANTAI RHU · PUNGGAI</span></a>
-    <div style="display:flex; align-items:center; gap:12px;">
+    <div class="header-controls">
+      <div class="mood-toggle" role="group" aria-label="Suasana Siang atau Malam">
+        <button class="mood-btn active" id="btnDay" type="button" onclick="setMood('day')" title="Suasana Siang / Day Mode" aria-label="Day Mode">☀️</button>
+        <button class="mood-btn" id="btnNight" type="button" onclick="setMood('night')" title="Suasana Malam / Night Mode" aria-label="Night Mode">🌙</button>
+      </div>
       <div class="lang-toggle">
         <button class="lang-btn active" id="btnMy" type="button" onclick="setLang('my')">MY</button>
         <button class="lang-btn" id="btnEn" type="button" onclick="setLang('en')">EN</button>
@@ -186,9 +314,21 @@ footer{background:#062c3d;color:#cde4ea;padding:36px 0;text-align:center;font-si
 <main>
 <section class="hero" id="home">
   <div class="wrap hero-inner">
-    <div class="eyebrow" data-ms="Seaside camping · Punggai, Johor" data-en="Seaside camping · Punggai, Johor">Seaside camping · Punggai, Johor</div>
-    <h1 data-ms="Perlahan-lahan.<br>Nikmati keindahan luar." data-en="Slow down.<br>Get outdoors.">Perlahan-lahan.<br>Nikmati keindahan luar.</h1>
-    <p data-ms="Nikmati percutian tepi pantai yang santai bersama keluarga dan rakan-rakan di Fun Kin Campsite, Pantai Rhu, Punggai." data-en="Enjoy a relaxing seaside escape with family and friends at Fun Kin Campsite, Pantai Rhu, Punggai.">Nikmati percutian tepi pantai yang santai bersama keluarga dan rakan-rakan di Fun Kin Campsite, Pantai Rhu, Punggai.</p>
+    <div class="eyebrow" id="heroEyebrow"
+      data-ms="Seaside camping · Punggai, Johor"
+      data-en="Seaside camping · Punggai, Johor"
+      data-night-ms="Suasana malam tepi pantai · BBQ &amp; Bintang"
+      data-night-en="Coastal night vibes · BBQ &amp; Starlight">Seaside camping · Punggai, Johor</div>
+    <h1 id="heroTitle"
+      data-ms="Perlahan-lahan.<br>Nikmati keindahan luar."
+      data-en="Slow down.<br>Get outdoors."
+      data-night-ms="Malam tenang di tepi pantai.<br>BBQ, unggun api &amp; bayu laut."
+      data-night-en="Cozy coastal nights.<br>BBQ, campfire &amp; ocean breeze.">Perlahan-lahan.<br>Nikmati keindahan luar.</h1>
+    <p id="heroDesc"
+      data-ms="Nikmati percutian tepi pantai yang santai bersama keluarga dan rakan-rakan di Fun Kin Campsite, Pantai Rhu, Punggai."
+      data-en="Enjoy a relaxing seaside escape with family and friends at Fun Kin Campsite, Pantai Rhu, Punggai."
+      data-night-ms="Rasai ketenangan malam di bawah pokok rhu sambil ber-BBQ dan mendengar deruan ombak di Fun Kin Campsite, Pantai Rhu, Punggai."
+      data-night-en="Experience peaceful nights under the rhu trees with seaside BBQ and soothing ocean waves at Fun Kin Campsite, Pantai Rhu, Punggai.">Nikmati percutian tepi pantai yang santai bersama keluarga dan rakan-rakan di Fun Kin Campsite, Pantai Rhu, Punggai.</p>
     <div class="hero-actions">
       <a class="btn gold" href="#rental" data-ms="Teroka Sewaan" data-en="Explore rentals">Teroka Sewaan</a>
       <a class="btn outline" href="https://wa.me/60167191887?text=Hi%2C%20saya%20berminat%20untuk%20bertanya%20mengenai%20Fun%20Kin%20Campsite" target="_blank" rel="noopener" data-ms="Pertanyaan WhatsApp" data-en="Enquire on WhatsApp">Pertanyaan WhatsApp</a>
@@ -200,7 +340,7 @@ footer{background:#062c3d;color:#cde4ea;padding:36px 0;text-align:center;font-si
   <div class="wrap intro-grid">
     <div class="intro-photo">
       <div class="intro-badge">
-        <div style="font-size:2.4rem">🌴 🌊 ⛺</div>
+        <div id="introIcons" style="font-size:2.4rem">🌴 🌊 ⛺</div>
         <strong data-ms="Percutian tepi pantai anda" data-en="Your little seaside getaway">Percutian tepi pantai anda</strong>
         <p data-ms="Rehat · Tenang · Cipta kenangan" data-en="Relax · Unwind · Make memories">Rehat · Tenang · Cipta kenangan</p>
       </div>
@@ -230,7 +370,7 @@ footer{background:#062c3d;color:#cde4ea;padding:36px 0;text-align:center;font-si
         <h3 data-ms="Challet" data-en="Chalet">Challet</h3>
         <div class="facility-hint" data-ms="Tekan untuk info" data-en="Tap for info">Tekan untuk info</div>
       </div>
-      <!-- 2. Pangkin (Updated to 4 units) -->
+      <!-- 2. Pangkin (4 units) -->
       <div class="facility" onclick="openFacilityModal('🪵', 'Pangkin', 'Pangkin', '4 buah unit pangkin disediakan lengkap dengan kemudahan dan ruang santai.', '4 pangkin units provided complete with facilities and resting space.')">
         <div class="ico">🪵</div>
         <h3 data-ms="Pangkin" data-en="Pangkin">Pangkin</h3>
@@ -248,7 +388,7 @@ footer{background:#062c3d;color:#cde4ea;padding:36px 0;text-align:center;font-si
         <h3 data-ms="Kawasan BBQ" data-en="BBQ area">Kawasan BBQ</h3>
         <div class="facility-hint" data-ms="Tekan untuk info" data-en="Tap for info">Tekan untuk info</div>
       </div>
-      <!-- 5. Toilet & Bathrooms (Updated to 4 toilets and shower rooms) -->
+      <!-- 5. Toilet & Bathrooms (4 toilets and shower rooms) -->
       <div class="facility" onclick="openFacilityModal('🚻', 'Tandas & Bilik Mandi', 'Toilets & Bathrooms', '4 tandas dan bilik mandian (pancuran) disediakan dengan bersih dan selesa.', '4 toilets and shower rooms provided clean and comfortable.')">
         <div class="ico">🚻</div>
         <h3 data-ms="Tandas & Bilik Mandi" data-en="Toilets & bathrooms">Tandas & Bilik Mandi</h3>
@@ -360,7 +500,7 @@ footer{background:#062c3d;color:#cde4ea;padding:36px 0;text-align:center;font-si
         <span>Google Maps</span>
       </a>
       
-      <!-- Waze Button (Updated to direct Fun Kin Campsite listing) -->
+      <!-- Waze Button -->
       <a class="gps-btn" href="https://www.waze.com/ul?q=Fun%20Kin%20Campsite&navigate=yes" target="_blank" rel="noopener">
         <span class="gps-icon">🚗</span>
         <span>Waze</span>
@@ -473,8 +613,50 @@ window.addEventListener('scroll', () => {
   }
 });
 
-// Global current language tracker ('my' or 'en')
+// Global trackers for language ('my' or 'en') & atmosphere ('day' or 'night')
 let currentLang = 'my';
+let currentMood = 'day';
+
+function updateHeroAtmosphereCopy() {
+  const isNight = (currentMood === 'night');
+  const isEn = (currentLang === 'en');
+  const heroIds = ['heroEyebrow', 'heroTitle', 'heroDesc'];
+
+  heroIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const attr = isNight ? (isEn ? 'data-night-en' : 'data-night-ms') : (isEn ? 'data-en' : 'data-ms');
+    if (el.hasAttribute(attr)) el.innerHTML = el.getAttribute(attr);
+  });
+
+  const introIcons = document.getElementById('introIcons');
+  if (introIcons) {
+    introIcons.textContent = isNight ? '✨ 🔥 ⛺' : '🌴 🌊 ⛺';
+  }
+}
+
+function setMood(mood, savePref = true) {
+  currentMood = (mood === 'night') ? 'night' : 'day';
+  document.body.classList.toggle('night-mode', currentMood === 'night');
+
+  const btnDay = document.getElementById('btnDay');
+  const btnNight = document.getElementById('btnNight');
+  if (btnDay && btnNight) {
+    btnDay.classList.toggle('active', currentMood === 'day');
+    btnNight.classList.toggle('active', currentMood === 'night');
+  }
+
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute('content', currentMood === 'night' ? '#05131b' : '#0b4f6c');
+  }
+
+  updateHeroAtmosphereCopy();
+
+  if (savePref) {
+    try { localStorage.setItem('funkin_atmosphere', currentMood); } catch (e) {}
+  }
+}
 
 // Fungsi Dwi-Bahasa (MY / EN) yang dioptimumkan untuk Mobile & Touch Events
 function setLang(lang) {
@@ -495,20 +677,32 @@ function setLang(lang) {
     btnEn.classList.toggle('active', lang === 'en');
   }
   document.documentElement.lang = lang;
+  updateHeroAtmosphereCopy();
   updateModalContent();
 }
 
-// Tambahan Event Listener khusus untuk Touch/Mobile supaya tindak balas butang bahasa lebih lancar
+// Auto-detect evening hours (7 PM - 6:59 AM) if user hasn't manually chosen yet + Touch listeners
 document.addEventListener('DOMContentLoaded', () => {
+  let savedMood = null;
+  try { savedMood = localStorage.getItem('funkin_atmosphere'); } catch (e) {}
+
+  if (savedMood === 'night' || savedMood === 'day') {
+    setMood(savedMood, false);
+  } else {
+    const hour = new Date().getHours();
+    const isEvening = (hour >= 19 || hour < 7);
+    setMood(isEvening ? 'night' : 'day', false);
+  }
+
   const btnMy = document.getElementById('btnMy');
   const btnEn = document.getElementById('btnEn');
+  const btnDay = document.getElementById('btnDay');
+  const btnNight = document.getElementById('btnNight');
 
-  if (btnMy) {
-    btnMy.addEventListener('touchend', (e) => { e.preventDefault(); setLang('my'); });
-  }
-  if (btnEn) {
-    btnEn.addEventListener('touchend', (e) => { e.preventDefault(); setLang('en'); });
-  }
+  if (btnMy) btnMy.addEventListener('touchend', (e) => { e.preventDefault(); setLang('my'); });
+  if (btnEn) btnEn.addEventListener('touchend', (e) => { e.preventDefault(); setLang('en'); });
+  if (btnDay) btnDay.addEventListener('touchend', (e) => { e.preventDefault(); setMood('day'); });
+  if (btnNight) btnNight.addEventListener('touchend', (e) => { e.preventDefault(); setMood('night'); });
 });
 
 // Fungsi Modal Pop-up untuk Kemudahan (Facilities) dengan Sokongan Dwi-Bahasa
@@ -543,7 +737,6 @@ facilityModal.addEventListener('click', (e) => {
 
 // Lightbox Gambar dengan Navigasi Mudah (Klik Anak Panah, Papan Kekunci, Leret/Swipe & Wheel)
 const lb = document.getElementById('lightbox');
-const lbStage = document.getElementById('lightboxStage');
 const lbImg = document.getElementById('lightboxImg');
 const lbCap = document.getElementById('lightboxCap');
 const lbCounter = document.getElementById('lightboxCounter');
@@ -611,9 +804,9 @@ lb.addEventListener('touchend', (e) => {
   const swipeDistance = touchEndX - touchStartX;
   if (Math.abs(swipeDistance) > 45) {
     if (swipeDistance < 0) {
-      showLightboxImage(currentImgIndex + 1); // Leret ke kiri -> gambar seterusnya
+      showLightboxImage(currentImgIndex + 1);
     } else {
-      showLightboxImage(currentImgIndex - 1); // Leret ke kanan -> gambar sebelumnya
+      showLightboxImage(currentImgIndex - 1);
     }
   }
 }, { passive: true });
