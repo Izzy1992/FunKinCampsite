@@ -8,23 +8,82 @@
 <meta name="description" content="Soalan lazim mengenai Fun Kin Campsite di Pantai Rhu, Punggai, Pengerang, Johor. Cara tempahan, waktu operasi, sewaan pangkin & khemah serta kemudahan.">
 <link rel="canonical" href="https://izzy1992.github.io/FunKinCampsite/faq.html">
 <style>
-:root{--ocean:#0b4f6c;--ocean2:#14748b;--seafoam:#eaf6f8;--cream:#f7fbfc;--gold:#e9b94e;--ink:#16323e;--muted:#58727d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}a{color:inherit}.wrap{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:#f7fbfcee;backdrop-filter:blur(12px);border-bottom:1px solid #d5e8ed}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:900;color:var(--ocean);font-size:1.15rem;text-decoration:none;letter-spacing:.02em}.brand span{display:block;font-size:.68rem;letter-spacing:.16em;color:#14748b}.links{display:flex;gap:18px;align-items:center}.links a{text-decoration:none;font-weight:700;font-size:.9rem}.links a:hover{color:#14748b}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;background:#0e6b82;color:white;text-decoration:none;font-weight:800;border:0;cursor:pointer;transition:background .2s}.btn:hover{background:#0b4f6c}
-.menu{display:none;background:none;border:0;font-size:1.7rem;color:var(--ocean);cursor:pointer}
-.lang-toggle{display:flex;background:#eaf6f8;border:1px solid #cde4ea;border-radius:999px;padding:2px;gap:2px}.lang-btn{background:transparent;border:0;padding:5px 10px;font-size:0.75rem;font-weight:800;color:var(--ocean);border-radius:999px;cursor:pointer}.lang-btn.active{background:var(--ocean);color:white}
-section{padding:76px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 38px}.section-head .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-weight:800;color:#14748b;font-size:.78rem}.section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;color:var(--ocean);margin:9px 0 12px}.section-head p{color:var(--muted);margin:0}
+:root{
+  --ocean:#0b4f6c;
+  --ocean2:#14748b;
+  --seafoam:#eaf6f8;
+  --cream:#f7fbfc;
+  --card-bg:#ffffff;
+  --card-border:#cde4ea;
+  --card-border-soft:#d5e8ed;
+  --header-bg:#f7fbfcee;
+  --gold:#e9b94e;
+  --ink:#16323e;
+  --muted:#58727d;
+}
+
+body.night-mode{
+  --ocean:#7ee0ec;
+  --ocean2:#e9b94e;
+  --seafoam:#091f2c;
+  --cream:#05131b;
+  --card-bg:#0d2838;
+  --card-border:#1d485e;
+  --card-border-soft:#183d52;
+  --header-bg:#05131bee;
+  --ink:#eaf6f8;
+  --muted:#9ec2d1;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;transition:background-color .4s ease,color .4s ease}
+a{color:inherit}
+.wrap{width:min(1120px,92%);margin:auto}
+
+header{position:sticky;top:0;z-index:10;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--card-border-soft);transition:background-color .4s ease,border-color .4s ease}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;color:var(--ocean);font-size:1.12rem;text-decoration:none;letter-spacing:.02em}
+.brand span{display:block;font-size:.66rem;letter-spacing:.16em;color:#14748b}
+body.night-mode .brand span{color:#e9b94e}
+.links{display:flex;gap:16px;align-items:center}
+.links a{text-decoration:none;font-weight:700;font-size:.88rem;transition:color .2s}
+.links a:hover{color:var(--ocean2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;background:#0e6b82;color:white;text-decoration:none;font-weight:800;border:0;cursor:pointer;transition:background .25s,box-shadow .25s}
+.btn:hover{background:#0b4f6c}
+body.night-mode .btn{background:#14748b;box-shadow:0 4px 16px rgba(233,185,78,0.18)}
+body.night-mode .btn:hover{background:#1b8da8}
+.menu{display:none;background:none;border:0;font-size:1.65rem;color:var(--ocean);cursor:pointer;padding:2px 4px}
+
+.header-controls{display:flex;align-items:center;gap:8px}
+.lang-toggle,.mood-toggle{display:flex;background:var(--seafoam);border:1px solid var(--card-border);border-radius:999px;padding:2px;gap:2px;transition:background-color .4s ease,border-color .4s ease}
+.lang-btn,.mood-btn{background:transparent;border:0;padding:5px 9px;font-size:0.74rem;font-weight:800;color:var(--ocean);border-radius:999px;cursor:pointer;line-height:1.1;transition:background-color .25s,color .25s}
+.lang-btn.active,.mood-btn.active{background:#0b4f6c;color:white}
+body.night-mode .lang-btn.active,body.night-mode .mood-btn.active{background:#e9b94e;color:#061a24}
+
+section{padding:76px 0}
+.section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+.section-head .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-weight:800;color:var(--ocean2);font-size:.78rem}
+.section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;color:var(--ocean);margin:9px 0 12px}
+.section-head p{color:var(--muted);margin:0}
+
 .faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:960px;margin:0 auto}
-.faq-card{background:white;border:1px solid #d5e8ed;border-radius:16px;padding:24px;box-shadow:0 6px 20px rgba(11,79,108,0.06)}
+.faq-card{background:var(--card-bg);border:1px solid var(--card-border-soft);border-radius:16px;padding:24px;box-shadow:0 6px 20px rgba(11,79,108,0.06);transition:background-color .4s ease,border-color .4s ease}
+body.night-mode .faq-card{box-shadow:0 8px 24px rgba(0,0,0,0.3)}
 .faq-card h3{color:var(--ocean);font-size:1.1rem;margin-top:0;margin-bottom:10px}
 .faq-card p{color:var(--muted);margin:0;font-size:.95rem}
 .back-link{text-align:center;margin-top:40px}
+
 footer{background:#062c3d;color:#cde4ea;padding:36px 0;text-align:center;font-size:.9rem}
+body.night-mode footer{background:#030b10;border-top:1px solid var(--card-border-soft)}
+
 @media(max-width:760px){
-  .links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--cream);padding:18px 5%;flex-direction:column;align-items:stretch;border-bottom:1px solid #d5e8ed}
+  .links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--cream);padding:18px 5%;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--card-border-soft)}
   .links.open{display:flex}
   .menu{display:block}
   .nav>.btn{display:none}
+  .brand{font-size:1rem}
+  .brand span{font-size:.6rem;letter-spacing:.12em}
   .faq-grid{grid-template-columns:1fr}
   section{padding:58px 0}
 }
@@ -34,7 +93,11 @@ footer{background:#062c3d;color:#cde4ea;padding:36px 0;text-align:center;font-si
 <header id="siteHeader">
   <div class="wrap nav">
     <a class="brand" href="index.html">FUN KIN CAMPSITE<span>PANTAI RHU · PUNGGAI</span></a>
-    <div style="display:flex; align-items:center; gap:12px;">
+    <div class="header-controls">
+      <div class="mood-toggle" role="group" aria-label="Suasana Siang atau Malam">
+        <button class="mood-btn active" id="btnDay" type="button" onclick="setMood('day')" title="Suasana Siang / Day Mode" aria-label="Day Mode">☀️</button>
+        <button class="mood-btn" id="btnNight" type="button" onclick="setMood('night')" title="Suasana Malam / Night Mode" aria-label="Night Mode">🌙</button>
+      </div>
       <div class="lang-toggle">
         <button class="lang-btn active" id="btnMy" type="button" onclick="setLang('my')">MY</button>
         <button class="lang-btn" id="btnEn" type="button" onclick="setLang('en')">EN</button>
@@ -117,13 +180,33 @@ nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   menu.setAttribute('aria-expanded', 'false');
 }));
 
-// Tutup menu navigasi mobile jika klik di luar kawasan header
 document.addEventListener('click', (e) => {
   if (nav.classList.contains('open') && !siteHeader.contains(e.target)) {
     nav.classList.remove('open');
     menu.setAttribute('aria-expanded', 'false');
   }
 });
+
+function setMood(mood, savePref = true) {
+  const currentMood = (mood === 'night') ? 'night' : 'day';
+  document.body.classList.toggle('night-mode', currentMood === 'night');
+
+  const btnDay = document.getElementById('btnDay');
+  const btnNight = document.getElementById('btnNight');
+  if (btnDay && btnNight) {
+    btnDay.classList.toggle('active', currentMood === 'day');
+    btnNight.classList.toggle('active', currentMood === 'night');
+  }
+
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute('content', currentMood === 'night' ? '#05131b' : '#0b4f6c');
+  }
+
+  if (savePref) {
+    try { localStorage.setItem('funkin_atmosphere', currentMood); } catch (e) {}
+  }
+}
 
 function setLang(lang) {
   document.querySelectorAll('[data-ms]').forEach(el => {
@@ -144,10 +227,25 @@ function setLang(lang) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  let savedMood = null;
+  try { savedMood = localStorage.getItem('funkin_atmosphere'); } catch (e) {}
+
+  if (savedMood === 'night' || savedMood === 'day') {
+    setMood(savedMood, false);
+  } else {
+    const hour = new Date().getHours();
+    const isEvening = (hour >= 19 || hour < 7);
+    setMood(isEvening ? 'night' : 'day', false);
+  }
+
   const btnMy = document.getElementById('btnMy');
   const btnEn = document.getElementById('btnEn');
+  const btnDay = document.getElementById('btnDay');
+  const btnNight = document.getElementById('btnNight');
   if (btnMy) btnMy.addEventListener('touchend', (e) => { e.preventDefault(); setLang('my'); });
   if (btnEn) btnEn.addEventListener('touchend', (e) => { e.preventDefault(); setLang('en'); });
+  if (btnDay) btnDay.addEventListener('touchend', (e) => { e.preventDefault(); setMood('day'); });
+  if (btnNight) btnNight.addEventListener('touchend', (e) => { e.preventDefault(); setMood('night'); });
 });
 </script>
 </body>
